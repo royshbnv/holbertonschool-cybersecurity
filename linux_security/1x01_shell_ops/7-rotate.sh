@@ -1,4 +1,12 @@
 #!/bin/bash
 mkdir -p "$1/backups"
-find "$1" -maxdepth 1 -name "*.log" -size +1k -exec gzip {} \; -exec mv {}.gz "$1/backups/" \;
-find "$1" -maxdepth 1 -name "*.log" -size -1k -exec basename {} \; | sed 's/^/Skipping small file: /'
+
+for file in "$1"/*.log; do
+    [ -f "$file" ] || continue
+
+    if [ "$(stat -c %s "$file")" -gt 1024 ]; then
+        gzip "$file" && mv "$file.gz" "$1/backups/"
+    else
+        echo "Skipping small file: $(basename "$file")"
+    fi
+done
