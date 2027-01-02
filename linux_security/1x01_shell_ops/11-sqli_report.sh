@@ -1,2 +1,2 @@
 #!/bin/bash
-grep -i "$2" "$1" | awk '{print $4" "$5","$1}' | sed 's/\[//g; s/\]//g' | sort -t',' -k2,2 > "$3"
+grep -i "$2" "$1" | awk '{print substr($4,2)" "substr($5,1,length($5)-1)","$1}' | sort -t',' -k2,2 > "$3"
